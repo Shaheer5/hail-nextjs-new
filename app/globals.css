@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --green: #2ecc71;
+  --green-dark: #1a8a4a;
+  --green-glow: rgba(46, 204, 113, 0.18);
+  --bg-deep: #050d12;
+  --bg-card: #0a1520;
+  --border: rgba(46, 204, 113, 0.18);
+  --text: #e8f4f0;
+  --text-muted: rgba(232, 244, 240, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  direction: rtl;
+}
+
+/* ─── SLIDE FADE ────────────────── */
+.slide-fade-enter {
+  opacity: 0;
+}
+.slide-fade-enter-active {
+  opacity: 1;
+  transition: opacity 600ms ease;
+}
+.slide-fade-exit {
+  opacity: 1;
+  position: absolute;
+  inset: 0;
+}
+.slide-fade-exit-active {
+  opacity: 0;
+  transition: opacity 600ms ease;
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── PROGRESS BAR ──────────────── */
+.progress-bar {
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px var(--green);
+}
+
+/* ─── ARC TIMER ─────────────────── */
+.arc-circle {
+  stroke-dasharray: 88;
+  stroke-dashoffset: 88;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* ─── CARD HOVER ────────────────── */
+.pdf-card {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+.pdf-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(46, 204, 113, 0.35),
+    0 0 40px var(--green-glow);
+  border-color: rgba(46, 204, 113, 0.4) !important;
+}
+
+.pdf-card:hover .play-circle {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.pdf-card:hover .play-overlay {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ─── NAV ZONE ───────────────────── */
+.nav-zone:hover .nav-hint {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.nav-zone:active .nav-hint {
+  transform: scale(0.93) !important;
+}
+
+/* ─── VIEWER BAR ─────────────────── */
+.viewer-bar {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.viewer-bar.visible {
+  opacity: 1;
+}
+
+/* ─── BLINK ──────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.blink { animation: blink 2s ease-in-out infinite; }
+
+/* ─── MESH PULSE ─────────────────── */
+@keyframes meshPulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+.mesh-bg { animation: meshPulse 8s ease-in-out infinite alternate; }
+
+/* ─── LOGO SPIN ──────────────────── */
+@keyframes logoSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(0.9); }
+}
+.logo-spin { animation: logoSpin 2s ease-in-out infinite; }
+
+/* ─── ROTATE HINT ────────────────── */
+@keyframes rotateHint {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+.rotate-hint { animation: rotateHint 2s ease-in-out infinite; }
+
+/* ─── SCROLLBAR HIDE ─────────────── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
